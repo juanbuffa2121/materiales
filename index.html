@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%C en Aceros — FIUBA · Materiales Industriales I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;--s1:#131313;--s2:#1a1a1a;--s3:#232323;--s4:#2e2e2e;
+  --bd:rgba(255,255,255,0.06);--bd2:rgba(255,255,255,0.12);--bd3:rgba(255,255,255,0.2);
+  --amber:#f59e0b;--amber-l:#fcd34d;--amber-d:rgba(245,158,11,0.18);--amber-g:rgba(245,158,11,0.06);
+  --teal:#2dd4bf;--teal-d:rgba(45,212,191,0.15);
+  --coral:#f97316;--coral-d:rgba(249,115,22,0.15);
+  --blue:#60a5fa;--blue-d:rgba(96,165,250,0.15);
+  --green:#4ade80;--green-d:rgba(74,222,128,0.15);
+  --red:#f87171;--red-d:rgba(248,113,113,0.15);
+  --purple:#a78bfa;--purple-d:rgba(167,139,250,0.15);
+  --t1:#f2f2f2;--t2:#888;--t3:#484848;--t4:#282828;
+  --fd:'Oswald',sans-serif;--fb:'DM Sans',system-ui,sans-serif;--fm:'JetBrains Mono',monospace;
+  --r:10px;--rr:16px;--max:980px
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:var(--fb);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--t4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--t3)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:54px;display:flex;align-items:center;padding:0 2rem;background:rgba(10,10,10,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd)}
+.nav-brand{font-family:var(--fd);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--t1)}
+.nav-links{display:flex;gap:28px;margin:0 auto}
+.nav-links a{font-size:12px;color:var(--t3);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--t1)}
+.nav-badge{font-family:var(--fm);font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid var(--amber-d);color:var(--amber);background:var(--amber-g);white-space:nowrap;letter-spacing:.05em}
+
+/* LAYOUT */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 2rem}
+section{padding:80px 0}
+.s-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.s-line{width:24px;height:1px;background:var(--amber)}
+.s-label{font-family:var(--fm);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--amber)}
+.s-title{font-family:var(--fd);font-size:clamp(26px,3vw,34px);font-weight:500;color:var(--t1);line-height:1.2;margin-bottom:12px}
+.s-desc{font-size:14px;color:var(--t2);max-width:600px;line-height:1.8;margin-bottom:36px}
+.divider{border:none;border-top:1px solid var(--bd);max-width:var(--max);margin:0 auto}
+
+/* HERO */
+.hero{padding:140px 0 80px;position:relative;overflow:hidden}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;animation:fadeUp .6s ease both}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero-course{font-family:var(--fm);font-size:11px;color:var(--t2);letter-spacing:.08em}
+.hero-title{font-family:var(--fd);font-size:clamp(52px,7vw,88px);font-weight:600;line-height:1.02;margin-bottom:24px;animation:fadeUp .6s .08s ease both}
+.hero-title em{font-style:normal;color:var(--amber)}
+.hero-title .sub-word{display:block;font-weight:300;font-size:.72em;color:var(--t2);letter-spacing:.02em}
+.hero-desc{font-size:16px;color:var(--t2);max-width:560px;line-height:1.8;margin-bottom:44px;animation:fadeUp .6s .16s ease both}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;animation:fadeUp .6s .24s ease both}
+.pill{font-family:var(--fm);font-size:10px;padding:5px 13px;border-radius:20px;border:1px solid var(--bd2);color:var(--t3);letter-spacing:.06em;text-transform:uppercase;transition:border-color .2s,color .2s}
+.pill:hover{border-color:var(--amber-d);color:var(--amber)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fadeUp .6s .4s ease both}
+.hs-txt{font-family:var(--fm);font-size:9px;color:var(--t3);letter-spacing:.15em;text-transform:uppercase}
+.hs-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--amber),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* EXPLORER */
+.explorer{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.exp-hdr{padding:18px 28px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.exp-hdr-l{display:flex;align-items:center;gap:14px}
+.traffic{display:flex;gap:6px}
+.tr{width:10px;height:10px;border-radius:50%}
+.exp-lbl{font-family:var(--fm);font-size:10px;color:var(--t2);letter-spacing:.12em;text-transform:uppercase}
+.exp-tip{font-size:12px;color:var(--t3);font-style:italic}
+.exp-body{padding:28px}
+.slider-top{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.c-big{font-family:var(--fd);font-size:60px;font-weight:600;line-height:1;transition:color .35s}
+.c-unit{font-family:var(--fm);font-size:16px;color:var(--t2)}
+.zone-badge{font-family:var(--fm);font-size:11px;padding:5px 15px;border-radius:20px;border:1px solid;transition:all .35s;margin-left:auto;font-weight:500;letter-spacing:.04em}
+.grad-track{height:6px;border-radius:3px;margin-bottom:8px;
+  background:linear-gradient(to right,
+    #4ade80 0%, #4ade80 0.4%,
+    #60a5fa 0.4%, #60a5fa 12%,
+    #f59e0b 12%, #f59e0b 12.1%,
+    #f97316 12.1%, #f97316 30%,
+    #f87171 30%)
+}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:2px;background:var(--s4);outline:none;cursor:pointer;border-radius:1px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--amber);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--amber),0 4px 14px rgba(245,158,11,.4);transition:transform .15s,box-shadow .15s;cursor:grab}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15);cursor:grabbing;box-shadow:0 0 0 2px var(--amber),0 8px 22px rgba(245,158,11,.5)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--amber);border:3px solid var(--bg)}
+.axis{display:flex;justify-content:space-between;font-family:var(--fm);font-size:9px;color:var(--t3);margin-top:5px;letter-spacing:.04em}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.zone-panel{background:var(--s2);border-radius:var(--r);padding:22px;border:1px solid var(--bd);display:flex;flex-direction:column;gap:14px}
+.zone-name{font-family:var(--fd);font-size:28px;font-weight:500;line-height:1.1;transition:color .35s}
+.zone-meta{font-family:var(--fm);font-size:11px;color:var(--t2)}
+.zone-desc{font-size:13px;color:var(--t2);line-height:1.75}
+.sec-lbl{font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.phase-track{height:14px;border-radius:7px;overflow:hidden;display:flex;gap:1px;background:var(--s4);margin-bottom:10px}
+.phase-seg{height:100%;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.phase-legend{display:flex;flex-wrap:wrap;gap:8px}
+.pl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.pl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.mc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mc-chip{font-size:10px;font-family:var(--fm);padding:3px 11px;border-radius:20px;border:1px solid;transition:all .3s;letter-spacing:.04em}
+.exp-note{background:var(--s3);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--t3);line-height:1.65;border:1px solid var(--bd)}
+.props-panel{display:flex;flex-direction:column;gap:8px}
+.prop-card{background:var(--s2);border-radius:var(--r);padding:11px 16px;border:1px solid var(--bd);transition:border-color .2s}
+.prop-card:hover{border-color:var(--bd2)}
+.prop-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.prop-name{font-size:12px;font-weight:500;color:var(--t2)}
+.prop-right{display:flex;align-items:center;gap:8px}
+.prop-num{font-family:var(--fm);font-size:10px;transition:color .4s}
+.prop-lvl{font-family:var(--fm);font-size:9px;padding:2px 7px;border-radius:10px;transition:all .4s}
+.bar-track{height:3px;background:var(--s4);border-radius:2px;overflow:hidden}
+.bar-fill{height:3px;border-radius:2px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+
+/* MICRO-CONSTITUYENTES */
+.mc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mc-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);padding:22px 20px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s;cursor:default}
+.mc-card:hover{border-color:var(--bd2);transform:translateY(-3px)}
+.mc-top{position:absolute;top:0;left:0;right:0;height:2px}
+.mc-accent{font-family:var(--fm);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.mc-name{font-family:var(--fd);font-size:24px;font-weight:500;color:var(--t1);margin-bottom:2px}
+.mc-formula{font-family:var(--fm);font-size:11px;color:var(--t3);margin-bottom:16px}
+.mc-sep{border:none;border-top:1px solid var(--bd);margin:14px 0}
+.mc-props{display:flex;flex-direction:column;gap:9px}
+.mc-pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mc-pr-lbl{font-size:11px;color:var(--t3);min-width:70px}
+.mc-dots{display:flex;gap:4px}
+.d-f{width:8px;height:8px;border-radius:50%}
+.d-e{width:8px;height:8px;border-radius:50%;background:var(--s4)}
+.mc-foot{font-size:11px;color:var(--t3);line-height:1.6;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+
+/* HARDNESS SCALE */
+.h-scale{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);padding:28px;margin-top:16px}
+.h-scale-lbl{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t2);margin-bottom:20px}
+.hrow{display:grid;grid-template-columns:90px 1fr 68px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.hrow:last-child{border-bottom:none}
+.hrow-name{font-size:13px;font-weight:500}
+.h-track{height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.h-bar{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.hrow-val{font-family:var(--fm);font-size:11px;color:var(--t2);text-align:right}
+
+/* PROPERTIES DETAIL */
+.pdtl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pdtl-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);padding:22px;transition:border-color .2s}
+.pdtl-card:hover{border-color:var(--bd2)}
+.pdtl-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.pdtl-name{font-family:var(--fd);font-size:20px;font-weight:500;color:var(--t1);line-height:1.2}
+.tbadge{font-family:var(--fm);font-size:9px;padding:4px 10px;border-radius:20px;letter-spacing:.06em;font-weight:500;white-space:nowrap;margin-left:8px;flex-shrink:0}
+.tu{background:var(--amber-d);color:var(--amber)}
+.td{background:var(--teal-d);color:var(--teal)}
+.pdtl-def{font-size:13px;color:var(--t2);line-height:1.75;margin-bottom:12px}
+.pdtl-note{font-size:12px;color:var(--t3);line-height:1.65;padding-top:12px;border-top:1px solid var(--bd)}
+
+/* SAE COMPARISON */
+.sae-wrap{display:grid;grid-template-columns:1fr 48px 1fr;background:var(--s1);border:1px solid var(--bd);border-radius:var(--rr);overflow:hidden}
+.sae-pane{padding:28px}
+.sae-pane.right{border-left:1px solid var(--bd)}
+.sae-vs{background:var(--s2);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+.sae-vs-txt{font-family:var(--fd);font-size:16px;color:var(--t4);writing-mode:vertical-lr;letter-spacing:.2em}
+.sae-grade{font-family:var(--fd);font-size:36px;font-weight:600;line-height:1;margin-bottom:4px}
+.sae-c{font-family:var(--fm);font-size:11px;margin-bottom:20px}
+.sae-list{display:flex;flex-direction:column}
+.sae-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.sae-item:last-child{border-bottom:none}
+.sae-bul{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.sae-txt{font-size:13px;color:var(--t2);line-height:1.6}
+.sae-foot{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:18px 22px;margin-top:14px}
+.sae-foot p{font-size:13px;color:var(--t2);line-height:1.75}
+.sae-foot strong{color:var(--t1);font-weight:500}
+
+/* THRESHOLDS */
+.thresh{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:var(--rr);overflow:hidden;background:var(--s1)}
+.t-item{display:grid;grid-template-columns:110px 1fr;align-items:start;padding:18px 24px;border-bottom:1px solid var(--bd);transition:background .2s}
+.t-item:last-child{border-bottom:none}
+.t-item:hover{background:var(--s2)}
+.t-c{font-family:var(--fd);font-size:16px;font-weight:500;padding-top:2px}
+.t-head{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:4px}
+.t-body{font-size:13px;color:var(--t2);line-height:1.65}
+
+/* FOOTER */
+.ft-wrap{border-top:1px solid var(--bd);padding:32px 2rem;max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ft-left{display:flex;flex-direction:column;gap:4px}
+.ft-main{font-family:var(--fd);font-size:14px;font-weight:400;color:var(--t2);letter-spacing:.04em}
+.ft-sub{font-family:var(--fm);font-size:10px;color:var(--t3);letter-spacing:.08em}
+.ft-badge{font-family:var(--fm);font-size:10px;color:var(--t3);border:1px solid var(--bd);padding:4px 10px;border-radius:20px}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  nav{padding:0 1rem}.nav-links{display:none}
+  .wrap{padding:0 1rem}
+  .hero-title{font-size:44px}.hero{padding:110px 0 64px}
+  section{padding:60px 0}
+  .exp-grid{grid-template-columns:1fr}
+  .mc-grid{grid-template-columns:1fr 1fr}
+  .pdtl-grid{grid-template-columns:1fr}
+  .sae-wrap{grid-template-columns:1fr}
+  .sae-vs{display:none}.sae-pane.right{border-left:none;border-top:1px solid var(--bd)}
+}
+@media(max-width:480px){.mc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">% C · Aceros</span>
+  <div class="nav-links">
+    <a href="#explorer">Explorer</a>
+    <a href="#microconstituyentes">Micro-constituyentes</a>
+    <a href="#propiedades">Propiedades</a>
+    <a href="#comparativa">SAE 1010 / 1090</a>
+    <a href="#umbrales">Umbrales</a>
+  </div>
+  <span class="nav-badge">FIUBA · Mat. Ind. I</span>
+</nav>
+
+<div class="wrap">
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-dot"></div>
+    <span class="hero-course">Materiales Industriales I · Capítulo 3 — Diagrama Fe–C</span>
+  </div>
+  <h1 class="hero-title">
+    Efecto del <em>% Carbono</em>
+    <span class="sub-word">en los aceros</span>
+  </h1>
+  <p class="hero-desc">Identificá de inmediato las diferencias entre dos aceros conociendo solo su contenido de carbono: microestructura, dureza, fragilidad, ductilidad, resiliencia y tenacidad.</p>
+  <div class="hero-pills">
+    <span class="pill">Diagrama Fe–C</span>
+    <span class="pill">Micro-constituyentes</span>
+    <span class="pill">Propiedades mecánicas</span>
+    <span class="pill">Tratamientos térmicos</span>
+    <span class="pill">SAE 1010 vs 1090</span>
+    <span class="pill">Umbrales críticos</span>
+  </div>
+  <div class="hero-scroll">
+    <div class="hs-line"></div>
+    <span class="hs-txt">scroll</span>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- EXPLORER -->
+<div class="wrap">
+<section id="explorer">
+  <div class="s-eyebrow"><div class="s-line"></div><span class="s-label">Explorador interactivo</span></div>
+  <h2 class="s-title">¿Qué pasa al cambiar el % C?</h2>
+  <p class="s-desc">Mové el slider para ver en tiempo real la zona del diagrama Fe–C, las fases presentes y cómo cambian todas las propiedades mecánicas.</p>
+  <div class="explorer">
+    <div class="exp-hdr">
+      <div class="exp-hdr-l">
+        <div class="traffic">
+          <div class="tr" style="background:#f87171"></div>
+          <div class="tr" style="background:#f59e0b"></div>
+          <div class="tr" style="background:#4ade80"></div>
+        </div>
+        <span class="exp-lbl">Diagrama Fe–C · Explorer</span>
+      </div>
+      <span class="exp-tip">← Arrastrá el slider →</span>
+    </div>
+    <div class="exp-body">
+      <div class="slider-top">
+        <span class="c-big" id="c-num">0.40</span>
+        <span class="c-unit">% C</span>
+        <div class="zone-badge" id="zone-badge">—</div>
+      </div>
+      <div class="grad-track"></div>
+      <input type="range" id="c-slider" min="0" max="6.67" step="0.01" value="0.40">
+      <div class="axis">
+        <span>Fe puro · 0%</span>
+        <span>Eutectoide · 0.8%</span>
+        <span>Fundición · 2%</span>
+        <span>Cementita · 6.67%</span>
+      </div>
+      <div class="exp-grid">
+        <div class="zone-panel">
+          <div>
+            <div class="zone-name" id="zone-name">—</div>
+            <div class="zone-meta" id="zone-range">—</div>
+          </div>
+          <div class="zone-desc" id="zone-desc">—</div>
+          <div>
+            <div class="sec-lbl">Fases presentes · proporción aprox.</div>
+            <div class="phase-track" id="phase-track"></div>
+            <div class="phase-legend" id="phase-legend"></div>
+          </div>
+          <div>
+            <div class="sec-lbl">Micro-constituyentes activos</div>
+            <div class="mc-chips" id="mc-chips"></div>
+          </div>
+          <div class="exp-note" id="exp-note">—</div>
+        </div>
+        <div class="props-panel" id="props-panel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- MICRO-CONSTITUYENTES -->
+<div class="wrap">
+<section id="microconstituyentes">
+  <div class="s-eyebrow"><div class="s-line"></div><span class="s-label">Micro-constituyentes</span></div>
+  <h2 class="s-title">Los actores del diagrama Fe–C</h2>
+  <p class="s-desc">Cada micro-constituyente tiene microestructura y propiedades propias. Los puntos (1–5) indican el nivel relativo de cada propiedad.</p>
+  <div class="mc-grid" id="mc-grid"></div>
+  <div class="h-scale">
+    <div class="h-scale-lbl">Escala de dureza relativa · de más blando a más duro</div>
+    <div id="hscale"></div>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- PROPIEDADES -->
+<div class="wrap">
+<section id="propiedades">
+  <div class="s-eyebrow"><div class="s-line"></div><span class="s-label">Propiedades mecánicas</span></div>
+  <h2 class="s-title">Cómo las define el % C</h2>
+  <p class="s-desc">Cada propiedad responde al %C de manera diferente. Entender el mecanismo evita confundirlas.</p>
+  <div class="pdtl-grid" id="pdtl-grid"></div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- SAE COMPARATIVA -->
+<div class="wrap">
+<section id="comparativa">
+  <div class="s-eyebrow"><div class="s-line"></div><span class="s-label">Caso de estudio</span></div>
+  <h2 class="s-title">SAE 1010 vs SAE 1090</h2>
+  <p class="s-desc">El mismo módulo de elasticidad, dos comportamientos completamente opuestos. Comparativa directa extraída de los materiales de clase.</p>
+  <div class="sae-wrap">
+    <div class="sae-pane">
+      <div class="sae-grade" style="color:var(--teal)">SAE 1010</div>
+      <div class="sae-c" style="color:var(--t2)">~0.10% de carbono</div>
+      <div class="sae-list">
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Alta deformación plástica antes de la rotura</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Escalón de fluencia bien marcado en el diagrama σ–ε</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Fractura dúctil: copa + cono con estricción visible</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Microestructura: ferrita dominante + poca perlita</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">Menor carga máxima de rotura que el 1090</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">No toma temple — templarlo es inútil (&lt;0.2%C)</span></div>
+      </div>
+    </div>
+    <div class="sae-vs"><span class="sae-vs-txt">VS</span></div>
+    <div class="sae-pane right">
+      <div class="sae-grade" style="color:var(--coral)">SAE 1090</div>
+      <div class="sae-c" style="color:var(--t2)">~0.90% de carbono</div>
+      <div class="sae-list">
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Mayor carga máxima de rotura que el 1010</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--green)"></div><span class="sae-txt">Excelente dureza post-temple (puede superar 60 HRc)</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">Poca deformación plástica — rotura repentina</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">Fractura frágil: superficie plana y sin cuello</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">Sin escalón de fluencia → se usa σ₀.₂ convencional</span></div>
+        <div class="sae-item"><div class="sae-bul" style="background:var(--red)"></div><span class="sae-txt">Micro: perlita + cementita en bordes de grano</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sae-foot">
+    <p>Ambos aceros comparten el mismo <strong>módulo de elasticidad E = 2.100.000 kg/cm²</strong> — la pendiente de la zona elástica inicial es exactamente idéntica. Lo que cambia es todo lo que sigue: la zona plástica, la carga máxima y el tipo de fractura.</p>
+  </div>
+</section>
+</div>
+
+<hr class="divider">
+
+<!-- UMBRALES -->
+<div class="wrap">
+<section id="umbrales">
+  <div class="s-eyebrow"><div class="s-line"></div><span class="s-label">Referencia rápida</span></div>
+  <h2 class="s-title">Umbrales críticos para memorizar</h2>
+  <p class="s-desc">Los valores de %C que marcan cambios clave en el diagrama Fe–C y en las propiedades mecánicas.</p>
+  <div class="thresh" id="thresh"></div>
+</section>
+</div>
+
+<div class="ft-wrap">
+  <div class="ft-left">
+    <span class="ft-main">Materiales Industriales I · FIUBA</span>
+    <span class="ft-sub">Cap. 3 — Diagrama Fe–C · Tratamientos Térmicos · Propiedades Mecánicas</span>
+  </div>
+  <span class="ft-badge">Fe–C · 2024</span>
+</div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+
+const KF = [
+  {c:0,    dur:3, res:8, fra:2, duc:97,ten:82,rel:5 },
+  {c:.025, dur:5, res:12,fra:4, duc:94,ten:80,rel:8 },
+  {c:.2,   dur:10,res:22,fra:10,duc:87,ten:72,rel:18},
+  {c:.4,   dur:28,res:45,fra:32,duc:68,ten:60,rel:38},
+  {c:.8,   dur:52,res:68,fra:65,duc:40,ten:38,rel:62},
+  {c:1.0,  dur:68,res:75,fra:80,duc:26,ten:24,rel:72},
+  {c:1.5,  dur:78,res:70,fra:88,duc:13,ten:12,rel:68},
+  {c:2.0,  dur:86,res:62,fra:93,duc:6, ten:6, rel:58},
+  {c:4.3,  dur:92,res:50,fra:97,duc:2, ten:3, rel:45},
+  {c:6.67, dur:97,res:35,fra:99,duc:0, ten:1, rel:20},
+];
+
+const ZONES = [
+  {max:.025, name:'Ferrita pura',      col:'#4ade80', range:'0% – 0.025% C',
+   desc:'Hierro casi puro. Estructura BCC. Extremadamente blando y dúctil. El carbono disuelto es mínimo (solubilidad máxima 0.025%).',
+   note:'No tiene sentido endurecer estos aceros por temple. Se usan donde se necesita máxima ductilidad y formabilidad.'},
+  {max:.799, name:'Hipoeutectoide',    col:'#60a5fa', range:'0.025% – 0.8% C',
+   desc:'Mezcla de ferrita y perlita. A medida que sube el %C crece la proporción de perlita. Fractura dúctil hasta ~0.4%C.',
+   note:'Los aceros estructurales más comunes caen en esta zona. El escalón de fluencia es bien visible en el diagrama σ–ε.'},
+  {max:.801, name:'Eutectoide (0.8%)', col:'#f59e0b', range:'~0.8% C — 723°C',
+   desc:'Exactamente 100% perlita. A 723°C toda la austenita se transforma isotérmicamente en láminas alternadas de ferrita y cementita.',
+   note:'El único %C que da 100% perlita sin excesos. Puede templarse para obtener martensita con dureza cercana a 60 HRc.'},
+  {max:2.0,  name:'Hipereutectoide',   col:'#f97316', range:'0.8% – 2% C',
+   desc:'Perlita con redes de cementita en bordes de grano. La cementita crece con %C. Fractura frágil. Sin escalón de fluencia.',
+   note:'La cementita en bordes de grano actúa como concentrador de tensiones. Se usa σ₀.₂ en lugar del escalón de fluencia.'},
+  {max:6.67, name:'Fundición',         col:'#f87171', range:'> 2% C',
+   desc:'Aparece ledeburita (austenita + cementita en eutéctico a 1130°C). Alta fragilidad, buena colabilidad. No son aceros.',
+   note:'Blancas (enfriamiento rápido con Mn) o grises (lento con Si, grafito libre). Muy distintas propiedades entre sí.'},
+];
+
+const MC = [
+  {name:'Ferrita',    formula:'Sol. C en Fe-α · BCC',         accent:'#4ade80', cPct:'0 – 0.025% C',          dur:1,duc:5,fra:1,
+   foot:'Hierro casi puro. Granos blancos al microscopio. Máxima ductilidad y mínima dureza de todos los micro-constituyentes.'},
+  {name:'Austenita',  formula:'Sol. C en Fe-γ · FCC',         accent:'#60a5fa', cPct:'0 – 2% (estable >723°C)',dur:2,duc:4,fra:1,
+   foot:'Fase madre: todos los tratamientos térmicos comienzan austenizando. Resistencia a tracción ~100 kg/mm². FCC permite mayor solubilidad de C.'},
+  {name:'Perlita',    formula:'Láminas Fe + Fe₃C · eutectoide',accent:'#f59e0b', cPct:'~0.8% (promedio fases)', dur:3,duc:3,fra:2,
+   foot:'Aspecto "zebra" al microscopio: láminas oscuras de cementita + claras de ferrita. Formada a 723°C. Propiedades intermedias.'},
+  {name:'Bainita',    formula:'Ferrita + Fe₃C fino',           accent:'#888888', cPct:'Variable según acero',   dur:4,duc:2,fra:3,
+   foot:'40–60 HRc. Se obtiene por austempering. Mejor tenacidad que la martensita para igual dureza. Superior (350–550°C) e inferior (250–350°C).'},
+  {name:'Martensita', formula:'Sol. sobresaturada C en Fe-α · BCT',accent:'#f97316',cPct:'Variable según acero',dur:5,duc:1,fra:4,
+   foot:'30–67 HRc según %C. Formada sin difusión por enfriamiento rápido. Cintas (<0.6%C) o placas (>1%C). Frágil: siempre requiere revenido.'},
+  {name:'Cementita',  formula:'Fe₃C · Compuesto intermetálico', accent:'#f87171', cPct:'6.67% — siempre fijo',  dur:5,duc:0,fra:5,
+   foot:'El más duro y frágil de todos. Composición fija e inmutable. En bordes de grano en hipereutectoides. Límite derecho del diagrama.'},
+];
+
+const HSCALE = [
+  {name:'Ferrita',   val:10, col:'#4ade80', note:'~80 HB'},
+  {name:'Austenita', val:22, col:'#60a5fa', note:'~100 kg/mm²'},
+  {name:'Perlita',   val:42, col:'#f59e0b', note:'~200 HB'},
+  {name:'Bainita',   val:65, col:'#888888', note:'40–60 HRc'},
+  {name:'Martensita',val:90, col:'#f97316', note:'30–67 HRc'},
+  {name:'Cementita', val:97, col:'#f87171', note:'~70 HRc equiv.'},
+];
+
+const PROPS = [
+  {key:'dur',label:'Dureza',               dir:'↑',col:'#f59e0b'},
+  {key:'res',label:'Resistencia tracción',  dir:'↑',col:'#fcd34d'},
+  {key:'fra',label:'Fragilidad',            dir:'↑',col:'#f87171'},
+  {key:'duc',label:'Ductilidad',            dir:'↓',col:'#2dd4bf'},
+  {key:'ten',label:'Tenacidad',             dir:'↓',col:'#2dd4bf'},
+  {key:'rel',label:'Resiliencia',           dir:'↑',col:'#a78bfa'},
+];
+
+const PDTL = [
+  {name:'Dureza',trend:'up',tl:'↑ con %C',
+   def:'Resistencia del material a ser rayado o penetrado. Medida en HRc para aceros templados, HB para recocidos.',
+   note:'La dureza post-temple depende casi exclusivamente del %C. La martensita llega a 67 HRc. Aceros con menos de 0.2%C prácticamente no toman temple.'},
+  {name:'Resistencia a tracción',trend:'up',tl:'↑ con %C',
+   def:'Carga máxima por unidad de sección antes de la rotura. El SAE 1090 supera claramente al 1010.',
+   note:'Sube con %C, aunque en fundiciones puede bajar porque la fragilidad domina y la fractura ocurre antes de movilizar la resistencia del material.'},
+  {name:'Fragilidad',trend:'up',tl:'↑↑ con %C',
+   def:'Un material frágil llega a la rotura con poca o ninguna deformación plástica. Rotura súbita sin aviso previo.',
+   note:'Fractura dúctil hasta ~0.4%C. Frágil a partir de ~0.7%C. La cementita en bordes de grano actúa como concentrador de tensiones que inicia la fisura.'},
+  {name:'Ductilidad',trend:'dn',tl:'↓↓ con %C',
+   def:'Capacidad de deformarse plásticamente sin fracturarse. Mayor elongación antes de rotura = más dúctil.',
+   note:'El SAE 1010 tiene deformación plástica mucho mayor que el 1090. La cementita no deforma: actúa como barrera rígida que concentra y propaga tensiones.'},
+  {name:'Tenacidad',trend:'dn',tl:'↓ con %C',
+   def:'Energía total absorbida por unidad de volumen antes de la fractura. Es el área bajo la curva del ensayo de tracción.',
+   note:'Aunque la resistencia sube, la pérdida de zona plástica domina → la energía total absorbida cae. El vidrio y el hierro fundido son poco tenaces pese a ser duros.'},
+  {name:'Resiliencia',trend:'up',tl:'↑ con %C',
+   def:'Energía necesaria para deformar hasta el límite elástico sin deformación permanente. = σy² / 2E.',
+   note:'Como E es igual para todos los aceros (~2.100.000 kg/cm²) y σy sube con %C, la resiliencia aumenta. Distinta a la tenacidad: es solo la zona elástica.'},
+  {name:'Templabilidad',trend:'up',tl:'↑ con %C',
+   def:'Profundidad a la que penetra la dureza luego del temple. No es lo mismo que la dureza máxima alcanzable.',
+   note:'Aceros con menos de 0.2%C no toman temple. Rango óptimo: 0.4–1%C. La dureza máxima en la base de la probeta Jominy depende casi exclusivamente del %C.'},
+  {name:'Fluencia marcada',trend:'dn',tl:'↓ con %C',
+   def:'Escalón en el diagrama σ–ε donde el material se deforma sin aumentar la carga. Típico de aceros de bajo %C.',
+   note:'En aceros de alto %C (como el SAE 1090) la fluencia no es visible → se usa el σ₀.₂ (esfuerzo al 0.2% de deformación permanente) como equivalente convencional.'},
+];
+
+const THRESHOLDS = [
+  {c:'0.025%',  col:'#4ade80',title:'Solubilidad máxima de C en ferrita',
+   body:'El C en Fe-α no puede superar este valor. Por encima empieza a precipitar cementita. La ferrita es esencialmente hierro puro.'},
+  {c:'< 0.2%',  col:'#60a5fa',title:'No toma temple de manera útil',
+   body:'Aceros con menos de 0.2%C no se pueden endurecer por temple de manera práctica. La martensita que se forma es tan blanda que el proceso no tiene sentido.'},
+  {c:'~0.4%',   col:'#60a5fa',title:'Fractura dúctil / inicio rango para temple',
+   body:'Por debajo de ~0.4%C la fractura es dúctil (copa y cono con estricción). Es también el límite inferior del rango práctico para el endurecimiento por temple.'},
+  {c:'0.8%·723°C',col:'#f59e0b',title:'Punto eutectoide — 100% perlita',
+   body:'A exactamente 0.8%C y 723°C la austenita se transforma isotérmicamente en perlita pura. Mayor proporción de perlita sin cementita libre en bordes de grano.'},
+  {c:'~0.7%',   col:'#f97316',title:'Inicio de fractura frágil típica',
+   body:'A partir de ~0.7%C la fractura se vuelve frágil. La martensita adopta forma de placas (en lugar de cintas) en aceros con más de 1%C.'},
+  {c:'0.4 – 1%',col:'#f59e0b',title:'Rango óptimo para temple',
+   body:'Mayor %C dentro de este rango → mayor dureza máxima alcanzable en la martensita. La curva Jominy muestra la dureza máxima en la base dependiente solo del %C.'},
+  {c:'> 2%',    col:'#f87171',title:'Fundición — aparece ledeburita',
+   body:'Por encima de 2%C deja de ser acero. Aparece ledeburita (austenita + cementita en eutéctico a 1130°C). Alta fragilidad, muy buena colabilidad.'},
+  {c:'6.67%',   col:'#f87171',title:'100% cementita (Fe₃C) — extremo del diagrama',
+   body:'El límite derecho del diagrama Fe–C. La cementita es el micro-constituyente más duro y más frágil. Compuesto intermetálico con %C absolutamente fijo.'},
+];
+
+// ─── UTILS ────────────────────────────────────────────────────────────────────
+
+function interp(c) {
+  let i = 0;
+  for(; i < KF.length - 1; i++) if(KF[i+1].c > c) break;
+  if(i >= KF.length - 1) return {...KF[KF.length-1]};
+  const k1=KF[i], k2=KF[i+1], t=(c-k1.c)/(k2.c-k1.c);
+  const r=(a,b)=>Math.round(a+(b-a)*t);
+  return {dur:r(k1.dur,k2.dur),res:r(k1.res,k2.res),fra:r(k1.fra,k2.fra),
+          duc:r(k1.duc,k2.duc),ten:r(k1.ten,k2.ten),rel:r(k1.rel,k2.rel)};
+}
+
+function getZone(c){ return ZONES.find(z=>c<=z.max)||ZONES[ZONES.length-1]; }
+
+function getPhases(c){
+  if(c<=.025) return [{lbl:'Ferrita',pct:100,col:'#4ade80'}];
+  if(c<.8){
+    const p=Math.round((c/.8)*100);
+    return [{lbl:'Ferrita',pct:100-p,col:'#4ade80'},{lbl:'Perlita',pct:p,col:'#f59e0b'}];
+  }
+  if(c<=.801) return [{lbl:'Perlita',pct:100,col:'#f59e0b'}];
+  if(c<=2){
+    const cem=Math.round(((c-.8)/5.87)*100);
+    return [{lbl:'Perlita',pct:100-cem,col:'#f59e0b'},{lbl:'Cementita',pct:cem,col:'#f87171'}];
+  }
+  const led=Math.round(Math.min(((c-2)/2.3)*65,65));
+  const cem=Math.round(Math.min(((c-.8)/5.87)*100,100));
+  const per=Math.max(0,100-led-cem);
+  return [
+    per>0?{lbl:'Perlita',pct:per,col:'#f59e0b'}:null,
+    {lbl:'Ledeburita',pct:led,col:'#a78bfa'},
+    {lbl:'Cementita',pct:cem,col:'#f87171'},
+  ].filter(Boolean);
+}
+
+const MC_CHIP_COLS = {Ferrita:'#4ade80',Perlita:'#f59e0b',Cementita:'#f87171',Ledeburita:'#a78bfa'};
+function getActiveMC(c){
+  if(c<=.025) return ['Ferrita'];
+  if(c<.8)   return ['Ferrita','Perlita'];
+  if(c<=.801) return ['Perlita'];
+  if(c<=2)   return ['Perlita','Cementita'];
+  return ['Perlita','Ledeburita','Cementita'];
+}
+
+function lvlLabel(v){
+  if(v>=88) return 'Muy alta';
+  if(v>=65) return 'Alta';
+  if(v>=38) return 'Media';
+  if(v>=18) return 'Baja';
+  return 'Muy baja';
+}
+
+function mkDots(n,total,col){
+  return Array.from({length:total},(_,i)=>
+    i<n?`<div class="d-f" style="background:${col}"></div>`:'<div class="d-e"></div>'
+  ).join('');
+}
+
+// ─── BUILD ────────────────────────────────────────────────────────────────────
+
+document.getElementById('props-panel').innerHTML = PROPS.map(p=>`
+  <div class="prop-card">
+    <div class="prop-hdr">
+      <span class="prop-name">${p.label} <span style="color:${p.col};font-size:11px">${p.dir}</span></span>
+      <div class="prop-right">
+        <span class="prop-num" id="pn-${p.key}" style="color:${p.col}">—</span>
+        <span class="prop-lvl" id="pl-${p.key}" style="background:${p.col}18;color:${p.col}">—</span>
+      </div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="pf-${p.key}" style="background:${p.col};width:0%"></div></div>
+  </div>
+`).join('');
+
+document.getElementById('mc-grid').innerHTML = MC.map(m=>`
+  <div class="mc-card">
+    <div class="mc-top" style="background:${m.accent}"></div>
+    <div class="mc-accent" style="color:${m.accent}">${m.cPct}</div>
+    <div class="mc-name">${m.name}</div>
+    <div class="mc-formula">${m.formula}</div>
+    <div class="mc-sep"></div>
+    <div class="mc-props">
+      <div class="mc-pr"><span class="mc-pr-lbl">Dureza</span><div class="mc-dots">${mkDots(m.dur,5,m.accent)}</div></div>
+      <div class="mc-pr"><span class="mc-pr-lbl">Ductilidad</span><div class="mc-dots">${mkDots(m.duc,5,'#2dd4bf')}</div></div>
+      <div class="mc-pr"><span class="mc-pr-lbl">Fragilidad</span><div class="mc-dots">${mkDots(m.fra,5,'#f87171')}</div></div>
+    </div>
+    <div class="mc-foot">${m.foot}</div>
+  </div>
+`).join('');
+
+document.getElementById('hscale').innerHTML = HSCALE.map(h=>`
+  <div class="hrow">
+    <span class="hrow-name" style="color:${h.col}">${h.name}</span>
+    <div class="h-track"><div class="h-bar" style="width:${h.val}%;background:${h.col}"></div></div>
+    <span class="hrow-val">${h.note}</span>
+  </div>
+`).join('');
+
+document.getElementById('pdtl-grid').innerHTML = PDTL.map(p=>`
+  <div class="pdtl-card">
+    <div class="pdtl-top">
+      <span class="pdtl-name">${p.name}</span>
+      <span class="tbadge ${p.trend==='up'?'tu':'td'}">${p.tl}</span>
+    </div>
+    <div class="pdtl-def">${p.def}</div>
+    <div class="pdtl-note">${p.note}</div>
+  </div>
+`).join('');
+
+document.getElementById('thresh').innerHTML = THRESHOLDS.map(t=>`
+  <div class="t-item">
+    <div class="t-c" style="color:${t.col}">${t.c}</div>
+    <div><div class="t-head">${t.title}</div><div class="t-body">${t.body}</div></div>
+  </div>
+`).join('');
+
+// ─── UPDATE ───────────────────────────────────────────────────────────────────
+
+function update(c){
+  const v=interp(c), z=getZone(c), ph=getPhases(c), act=getActiveMC(c);
+
+  // Number + zone badge
+  const cEl=document.getElementById('c-num');
+  cEl.textContent=c.toFixed(2); cEl.style.color=z.col;
+  const b=document.getElementById('zone-badge');
+  b.textContent=z.name; b.style.background=z.col+'18'; b.style.color=z.col; b.style.borderColor=z.col+'50';
+
+  // Zone panel
+  const zn=document.getElementById('zone-name');
+  zn.textContent=z.name; zn.style.color=z.col;
+  document.getElementById('zone-range').textContent=z.range;
+  document.getElementById('zone-desc').textContent=z.desc;
+  document.getElementById('exp-note').textContent=z.note;
+
+  // Phases
+  document.getElementById('phase-track').innerHTML=
+    ph.map(p=>`<div class="phase-seg" style="width:${p.pct}%;background:${p.col}"></div>`).join('');
+  document.getElementById('phase-legend').innerHTML=
+    ph.map(p=>`<div class="pl-item"><div class="pl-dot" style="background:${p.col}"></div>${p.lbl} ${Math.round(p.pct)}%</div>`).join('');
+
+  // MC chips
+  document.getElementById('mc-chips').innerHTML=
+    Object.entries(MC_CHIP_COLS).map(([mc,col])=>{
+      const on=act.includes(mc);
+      return `<span class="mc-chip" style="background:${col}${on?'20':'08'};color:${col}${on?'':'55'};border-color:${col}${on?'50':'12'};opacity:${on?1:.3}">${mc}</span>`;
+    }).join('');
+
+  // Props
+  const map={dur:v.dur,res:v.res,fra:v.fra,duc:v.duc,ten:v.ten,rel:v.rel};
+  PROPS.forEach(p=>{
+    const val=map[p.key];
+    document.getElementById('pf-'+p.key).style.width=val+'%';
+    document.getElementById('pn-'+p.key).textContent=val+'%';
+    document.getElementById('pl-'+p.key).textContent=lvlLabel(val);
+  });
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+
+const slider=document.getElementById('c-slider');
+slider.addEventListener('input',()=>update(parseFloat(slider.value)));
+update(0.4);
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:0.08});
+document.querySelectorAll('.mc-card,.pdtl-card,.t-item,.hrow').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(14px)';
+  el.style.transition='opacity .5s ease,transform .5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
